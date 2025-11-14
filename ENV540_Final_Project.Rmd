@@ -1,0 +1,53 @@
+---
+title: "ENV540_Final_Project"
+author: "Kaitlyn Kukula"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r}
+library(ssdtools)
+library(ggplot2)
+```
+
+
+## Creating a species sensitivity distribution (aquatic species) based on data from various scientific papers.
+
+# Chemical: 6PPDQ
+
+Data adapted from Lo, B. P., Marlatt, V. L., Liao, X., Reger, S., Gallilee, C., Ross, A. R. S., & Brown, T. M. (2023). Acute Toxicity of 6PPD‐Quinone to Early Life Stage Juvenile Chinook (Oncorhynchus tshawytscha) and Coho (Oncorhynchus kisutch) Salmon. Environmental Toxicology and Chemistry, 42(4), 815–822. https://doi.org/10.1002/etc.5568
+
+Help: https://cran.r-project.org/web/packages/ssdtools/vignettes/ssdtools.html
+
+```{r}
+# Create an index vector
+index <- c(1:6)
+
+# Create a chemical vector
+Chemical <- rep("6ppdq", times = 7)
+
+# Make a vector for some species
+Species <- c("coho_salmon_1y",
+             "chinook_salmon",
+             "white_spotted_char",
+             "brook_trout",
+             "rainbow_trout",
+             "coho_salmon_3w",
+             "dolly_varden")
+
+# Create a vector for LC50
+Conc <- c(95, 67306, 510, 590, 1960, 41, 10000)
+
+# Create a vector for units
+Units <- rep("ng/l", times = 7)
+
+ssd_6ppdq <- data.frame(Chemical, Species, Conc, Units)
+
+fits <- ssd_fit_dists(ssd_6ppdq)
+
+autoplot(fits) +
+  ggtitle("Species Sensitivity Distributions for Boron")
+
+```
+
+
